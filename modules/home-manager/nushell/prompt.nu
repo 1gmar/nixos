@@ -20,7 +20,7 @@ const icon_table = [
   [gitlab [' ' '']]
   [codeberg [' ' '']]
   [bitbucket ['' '']]
-  [repo_default ['󰳏' '']]
+  [repo_default ['󰳏 ' '']]
   [cherrypick [' ' '‰']]
   [merge ['' 'λ']]
   [rebase ['' '↓↑']]
@@ -118,7 +118,7 @@ def get-dirpath [path_color: string]: string -> string {
     (get-git-remote-icon)
     $"(icon branch)($gs.branch)"
     (if $gs.tag != 'no_tag' { $" (icon git_tag)($gs.tag)" })
-    (if not ($gs.remote | str ends-with $gs.branch) { $":($gs.remote)" })
+    (if ($gs.remote | is-not-empty) and not ($gs.remote | str ends-with $gs.branch) { $":($gs.remote)" })
     (if $gs.behind > 0 or $gs.ahead > 0 { ' ' })
     (if $gs.behind > 0 { $"(char branch_behind)($gs.behind)" })
     (if $gs.ahead > 0 { $"(char branch_ahead)($gs.ahead)" })
@@ -161,7 +161,8 @@ def summarize-gs [gs] {
 def get-git-remote-icon []: nothing -> string {
   git config get remote.origin.url
   | parse -r '^(?:git@|https?://)(?<remote>\w+)\..+$'
-  | get remote.0
+  | get -o remote.0
+  | default 'no-remote'
   | if $in in ['github' 'gitlab' 'codeberg' 'bitbucket'] { icon $in } else { icon repo_default }
 }
 

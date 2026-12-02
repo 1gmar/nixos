@@ -19,7 +19,7 @@ in
         "xdg-desktop:create"
       ];
       packages = [
-        "flathub:app/${app-id}//stable:b63354d6e95377f11796244da517df58866c708aeab2b13cf81082ba5a14c1dd"
+        "flathub:app/${app-id}//stable:fdc78f6089d23f2d2e688b162936e4d580c384bf47f048dbd06a0a7c7ec6be33"
       ];
     };
   };

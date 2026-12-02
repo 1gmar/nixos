@@ -17,7 +17,7 @@ in
         "/nix/store/:ro"
       ];
       packages = [
-        "flathub:app/${app-id}//stable:32012a4bf819319953699f940e088fd171bb7b03cf60296abd3ef081500d94e4"
+        "flathub:app/${app-id}//stable:442ea66bebe058bba0dadd9ec93cdc9f3b4d9adea0f7f60316c73903a767beca"
       ];
     };
   };

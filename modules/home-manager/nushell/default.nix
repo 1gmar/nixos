@@ -36,14 +36,31 @@ in
                   } 
               '';
         };
-        extraConfig =
-          lib.mkBefore # nu
+        extraConfig = lib.mkMerge [
+          (lib.mkBefore # nu
             ''
               use ${./nix.nu} *
               use ${./prompt.nu}
               use ${./solarized-light.nu}
               source ${./keybindings.nu}
-            '';
+            ''
+          )
+          (lib.mkAfter # nu
+            ''
+              $env.ENV_CONVERSIONS = $env.ENV_CONVERSIONS?
+                | default {}
+                | merge {
+                  NU_LIB_DIRS: {
+                    from_string: {|s| $s | split row (char env_sep) | path expand --no-symlink }
+                    to_string: {|v| $v | path expand --no-symlink | str join (char env_sep) }
+                  }
+                }
+              def lsc [--all (-a) --short-names (-s) ...rest] {
+                %ls --all=$all --short-names=$short_names ...($rest | default -e ['.']) | grid -ic
+              }
+            ''
+          )
+        ];
         plugins = [ pkgs.nushellPlugins.gstat ];
         settings = {
           show_banner = false;
