@@ -60,7 +60,7 @@ in
             (zpix-pixel-font.overrideAttrs {
               installPhase = ''
                 runHook preInstall
-                install -Dm444 ''${srcs[1]} $out/share/fonts/truetype/zpix.ttf
+                install -Dm444 ''${srcs[ttf]} $out/share/fonts/truetype/zpix.ttf
                 runHook postInstall
               '';
             })

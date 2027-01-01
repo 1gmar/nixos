@@ -16,7 +16,6 @@
   config = lib.mkIf config.console-config.enable {
     boot = {
       consoleLogLevel = 3;
-      initrd.verbose = false;
       kernelParams = [
         "quiet"
         "systemd.show_status=false"

@@ -2,7 +2,7 @@
   description = "Nixos config flake";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     color-themes.url = "github:1gmar/color-themes";
     disko = {
       url = "github:nix-community/disko";
@@ -10,7 +10,7 @@
     };
     flatpaks.url = "github:in-a-dil-emma/declarative-flatpak/latest";
     home-manager = {
-      url = "github:nix-community/home-manager?ref=release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixvim-1gmar = {

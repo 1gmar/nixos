@@ -212,7 +212,7 @@ def get-time-segment []: nothing -> string {
   $"(icon time)(date now | format date '%H:%M:%S')" | color magenta
 }
 
-def get-execution-segment []: nothing -> duration {
+def get-execution-segment []: nothing -> string {
   let exec_duration = $env.CMD_DURATION_MS
     | into int
     | $in // 1000
@@ -224,5 +224,5 @@ def get-execution-segment []: nothing -> duration {
 
   if $exec_duration >= 3sec {
     $"(icon duration) ($exec_duration)" | color (get-color darkseagreen4a)
-  }
+  } else { '' }
 }

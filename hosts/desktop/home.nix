@@ -20,7 +20,7 @@
       TERMINAL = "kitty";
     };
     shell.enableShellIntegration = false;
-    stateVersion = "24.11";
+    stateVersion = "26.11";
   };
 
   # Let Home Manager install and manage itself.

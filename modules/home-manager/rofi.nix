@@ -17,19 +17,18 @@ in
   config = lib.mkIf config.rofi.enable {
     programs.rofi = {
       enable = true;
-      extraConfig.dpi = lib.mkIf sysCfg.enable sysCfg.dpi;
-      font = "Fira Sans 14";
-      modes = [
-        "calc"
-        "drun"
-        {
-          name = "power-menu";
-          path = lib.getExe pkgs.rofi-power-menu;
-        }
-        "window"
-      ];
+      settings = {
+        font = "Fira Sans 14";
+        dpi = lib.mkIf sysCfg.enable sysCfg.dpi;
+        modes = [
+          "calc"
+          "drun"
+          "power-menu:${lib.getExe pkgs.rofi-power-menu}"
+          "window"
+        ];
+        terminal = lib.mkIf config.kitty.enable "${pkgs.kitty}/bin/kitty";
+      };
       plugins = with pkgs; [ rofi-calc ];
-      terminal = lib.mkIf config.kitty.enable "${pkgs.kitty}/bin/kitty";
     };
     i3.extraConfig = ''
       bindsym Mod1+Tab exec --no-startup-id ${rofi} -show window
