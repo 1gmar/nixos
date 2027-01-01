@@ -91,9 +91,11 @@
         ];
         interval.text = 1;
       };
-      temp-cmd.exec =
-        "/run/current-system/sw/bin/nvidia-smi --query-gpu=temperature.gpu "
-        + "--format=csv,noheader,nounits";
+      temp-cmd.exec = runNuC [
+        "/run/current-system/sw/bin/nvidia-smi --query-gpu=temperature.gpu"
+        "--format=csv,noheader,nounits"
+        "| str replace -r `\\.\\d+` ``"
+      ];
     };
     network.interface = "enp5s0";
   };

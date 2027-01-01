@@ -69,6 +69,7 @@ in
             name = "module/gpu-temp";
             value = lib.recursiveUpdate {
               label.text = "%output:2%°C";
+              interval.text = "1";
             } cfg.temp-cmd;
           }
           {
